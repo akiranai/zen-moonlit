@@ -2,6 +2,10 @@
 
 A skin for Zen Browser's own frame (tab strip, address bar, menus, settings pages) in night blue, gold and ivory, with a moonlit sky behind it: a crescent moon, drifting aurora, twinkling stars and an occasional shooting star. Websites themselves are not restyled.
 
+![An empty Zen window with the Moonlit skin: sidebar with aurora and moon](docs/screenshot.png)
+
+An empty Zen window with the skin on.
+
 ## What you need
 
 - Zen Browser on Linux. The install script uses `bash` and `python3` and looks for Zen's profile in `~/.config/zen`. I tried it on one Linux setup only; it is untested elsewhere.
