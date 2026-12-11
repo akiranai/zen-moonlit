@@ -1,0 +1,167 @@
+/* Moonlit for Zen Browser: the Lunaris house look for the browser's own frame (tab strip, address
+   bar, menus). Web pages are not touched. The window is always solid: the night-blue colour is
+   painted on three layers of its own here, on top of Zen's "window transparency" being off. */
+:root {
+  --ml-bg: var(--selene-void, #0B0E20);
+  --ml-panel: var(--selene-indigo, #171B38);
+  --ml-text: var(--selene-moonstone, #F1EADB);
+  --ml-muted: var(--selene-starlight, #A5A9C6);
+  --ml-label: #8E93B5;
+  --ml-accent: var(--selene-accent, #E3B866);
+  --ml-accent-text: color-mix(in srgb, var(--ml-accent) 55%, var(--ml-text));
+  --ml-on-accent: var(--selene-void, #1A1530);
+  --ml-lav: var(--selene-crystal, #A9A6FF);
+  --ml-rose: var(--selene-rose, #E59AAE);
+  --ml-card: color-mix(in srgb, var(--ml-panel) 66%, transparent);
+  --ml-edge: color-mix(in srgb, var(--ml-lav) 10%, transparent);
+  --ml-line: color-mix(in srgb, var(--ml-lav) 14%, transparent);
+  --ml-edge-hover: color-mix(in srgb, var(--ml-accent) 32%, transparent);
+  --ml-ease: cubic-bezier(.2, .7, .2, 1);
+  --ml-px: 0; --ml-py: 0;
+
+  /* 1st solid layer: the window itself. */
+  background-color: var(--ml-bg) !important;
+
+  /* Zen's own colours, pointed at ours. */
+  --zen-primary-color: var(--ml-accent) !important;
+  --zen-main-browser-background: transparent !important;
+  --zen-main-browser-background-old: transparent !important;
+  --zen-main-browser-background-toolbar: transparent !important;
+  --zen-main-browser-background-toolbar-old: transparent !important;
+  --zen-themed-toolbar-bg-transparent: var(--ml-bg) !important;
+  --toolbox-textcolor: var(--ml-text) !important;
+  --toolbar-text-color: var(--ml-text) !important;
+  --toolbar-color: var(--ml-text) !important;
+  --toolbar-field-color: var(--ml-text) !important;
+  --toolbar-field-focus-color: var(--ml-text) !important;
+  --toolbarbutton-icon-fill-opacity: 1 !important;
+  --toolbarbutton-hover-background: color-mix(in srgb, var(--ml-text) 6%, transparent) !important;
+  --toolbarbutton-active-background: color-mix(in srgb, var(--ml-accent) 16%, transparent) !important;
+  --arrowpanel-background: var(--ml-panel) !important;
+  --arrowpanel-color: var(--ml-text) !important;
+  --arrowpanel-border-color: var(--ml-line) !important;
+  --panel-separator-color: var(--ml-edge) !important;
+  --focus-outline-color: color-mix(in srgb, var(--ml-accent) 70%, transparent) !important;
+  --zen-colors-border: var(--ml-edge) !important;
+  --zen-appcontent-border: 1px solid var(--ml-edge) !important;
+  --tab-selected-bgcolor: transparent !important;
+  scrollbar-color: color-mix(in srgb, var(--ml-lav) 30%, transparent) transparent !important;
+}
+/* Everything in the frame reads as dark: Zen picks light or dark text per element. */
+*, :root { color-scheme: dark !important; }
+:root, #navigator-toolbox, menupopup, panel { font-family: "Manrope", "DM Sans", system-ui, sans-serif !important; }
+
+/* ---- the sky ---- */
+/* 2nd solid layer + the still sky: night, the glow, the haze, the far stars and the crescent. */
+#zen-main-app-wrapper, #zen-main-app-wrapper:-moz-window-inactive {
+  background-color: var(--ml-bg) !important;
+  background-image:
+    url("sky/moon.webp"),
+    url("sky/stars-far.svg"),
+    radial-gradient(circle at 130px calc(100% - 170px), rgba(132,118,230,.22), rgba(132,118,230,.085) 22%, rgba(132,118,230,.025) 46%, transparent 70%),
+    radial-gradient(circle at 8% 108%, rgba(229,154,174,.07), transparent 50%),
+    linear-gradient(to bottom, transparent 62%, rgba(185,138,199,.035) 83%, rgba(185,138,199,.08) 94%, rgba(185,138,199,.12)) !important;
+  background-repeat: no-repeat, repeat-x, no-repeat, no-repeat, no-repeat !important;
+  background-size: 304px 304px, 1100px 100%, auto, auto, auto !important;
+  background-position: -22px calc(100% - 18px), 0 0, 0 0, 0 0, 0 0 !important;
+  position: relative;
+}
+#browser { background: transparent !important; position: relative; }
+#zen-browser-background { background: transparent !important; }
+#zen-toolbar-background::before, #zen-toolbar-background::after { background: none !important; }
+
+#zen-main-app-wrapper::before, #zen-main-app-wrapper::after, #browser::before, #browser::after,
+#zen-browser-background::before, #zen-browser-background::after,
+#zen-browser-background > .zen-browser-grain, #zen-browser-background > .zen-browser-grain::before, #zen-browser-background > .zen-browser-grain::after {
+  content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; pointer-events: none !important;
+  background-color: transparent !important; background-repeat: repeat-x !important; background-size: 1100px 100% !important;
+  mix-blend-mode: normal !important; transition: none !important;
+}
+#zen-main-app-wrapper::before, #zen-main-app-wrapper::after { z-index: 0 !important; }
+#browser::before, #browser::after { z-index: -1 !important; }
+/* aurora: three drawn frames that fade into each other and drift, in small steps (4 a second) */
+#zen-browser-background::before, #zen-browser-background::after, #browser::before {
+  bottom: auto !important; height: 52% !important; background-repeat: no-repeat !important; background-size: 100% 100% !important;
+  animation: ml-aur 90s steps(360, end) infinite, ml-drift 47s steps(188, end) infinite alternate;
+}
+#zen-browser-background::before { background-image: url("sky/aurora-1.webp") !important; }
+#zen-browser-background::after { background-image: url("sky/aurora-2.webp") !important; animation-delay: -60s, -13s; }
+#browser::before { background-image: url("sky/aurora-4.webp") !important; animation-delay: -30s, -29s; }
+@keyframes ml-aur { 0%, 20% { opacity: 1; } 33.3%, 86.7% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ml-drift { from { transform: translate3d(-2.5%, 0, 0) scale(1.06, 1); } to { transform: translate3d(2.5%, 1.5%, 0) scale(1.06, 1.08); } }
+/* stars: middle and near ones on one layer that eases toward the pointer's side of the window */
+#zen-browser-background > .zen-browser-grain {
+  background-image: url("sky/stars-near.svg"), url("sky/stars-mid.svg") !important;
+  translate: calc(var(--ml-px) * 12px) calc(var(--ml-py) * 8px); transition: translate 1.4s var(--ml-ease) !important;
+}
+#zen-browser-background > .zen-browser-grain::before, #zen-browser-background > .zen-browser-grain::after,
+#zen-main-app-wrapper::before, #zen-main-app-wrapper::after { animation: ml-tw 5.3s steps(4, end) infinite; }
+#zen-browser-background > .zen-browser-grain::before { background-image: url("sky/twinkle-1.svg") !important; }
+#zen-browser-background > .zen-browser-grain::after { background-image: url("sky/twinkle-2.svg") !important; animation-duration: 7.1s; animation-delay: -2s; }
+#zen-main-app-wrapper::before { background-image: url("sky/twinkle-3.svg") !important; animation-duration: 8.9s; animation-delay: -5s; }
+#zen-main-app-wrapper::after { background-image: url("sky/twinkle-4.svg") !important; animation-duration: 11.3s; animation-delay: -3s; }
+@keyframes ml-tw { 0%, 100% { opacity: 1; } 18% { opacity: .55; } 31% { opacity: .95; } 52% { opacity: .35; } 70% { opacity: .9; } 84% { opacity: .6; } }
+/* a shooting star over the tab strip: three paths in a 190 s round (gaps of 62, 69 and 59 s) */
+#browser::after { inset: 0 auto auto 0 !important; width: 120px !important; height: 2px !important; border-radius: 2px; transform-origin: 100% 50%;
+  background-image: linear-gradient(90deg, transparent, rgba(207,205,238,.35) 70%, rgba(241,234,219,.95)) !important; background-size: 100% 100% !important;
+  animation: ml-shoot 190s linear -182s infinite; }
+@keyframes ml-shoot {
+  0% { opacity: 0; transform: translate(-40px, 9vh) rotate(22deg); } .08%, .3% { opacity: 1; }
+  .55% { opacity: 0; transform: translate(170px, 19vh) rotate(22deg); }
+  32.6% { opacity: 0; transform: translate(190px, 34vh) rotate(152deg); } 32.68%, 32.9% { opacity: 1; }
+  33.15% { opacity: 0; transform: translate(-10px, 45vh) rotate(152deg); }
+  68.9% { opacity: 0; transform: translate(-60px, 58vh) rotate(16deg); } 68.98%, 69.2% { opacity: 1; }
+  69.5%, 100% { opacity: 0; transform: translate(150px, 65vh) rotate(16deg); }
+}
+/* Zen sets its own opacity on these layers; a running animation wins over it, and the still star layer is forced. */
+#zen-browser-background > .zen-browser-grain { opacity: 1 !important; }
+/* pointer zones: tab strip (left), page (right), the top edge */
+:root:has(#navigator-toolbox:hover) { --ml-px: -1; --ml-py: .2; }
+:root:has(#tabbrowser-tabpanels:hover) { --ml-px: 1; --ml-py: .3; }
+:root:has(#zen-appcontent-navbar-wrapper:hover, #nav-bar:hover) { --ml-px: .2; --ml-py: -1; }
+/* The sky moves only while this Zen window is the one in front; never with reduced motion. */
+:root:-moz-window-inactive :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain)::before,
+:root:-moz-window-inactive :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain)::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain)::before,
+  :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain)::after { animation: none !important; }
+  #zen-browser-background > .zen-browser-grain { translate: none !important; transition: none !important; }
+  #zen-browser-background::before, .zen-browser-grain::before, .zen-browser-grain::after, #zen-main-app-wrapper::before, #zen-main-app-wrapper::after { opacity: 1 !important; }
+  #zen-browser-background::after, #browser::before, #browser::after { opacity: 0 !important; }
+}
+
+/* ---- the page: a floating card. 3rd solid layer sits behind every page. ---- */
+#tabbrowser-tabpanels .browserSidebarContainer {
+  background-color: color-mix(in srgb, var(--ml-bg) 78%, transparent) !important;
+  border: 1px solid var(--ml-edge) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
+}
+#tabbrowser-tabpanels browser[type="content"]:not([transparent="true"]) { background: var(--ml-bg) !important; }
+/* Extension pop-ups stay solid even while pages may be see-through. */
+.webextension-popup-browser, .webextension-popup-stack { background-color: var(--ml-panel) !important; }
+
+/* ---- tab strip ---- */
+#navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar, #titlebar, #sidebar-box, #sidebar-header { background-color: transparent !important; border-color: var(--ml-edge) !important; color: var(--ml-text) !important; }
+.tab-label, .tab-group-label, #vertical-tabs-newtab-button .toolbarbutton-text, #tabs-newtab-button .toolbarbutton-text { color: #B9BCD6 !important; -webkit-text-fill-color: currentColor !important; }
+.tabbrowser-tab:hover .tab-background:not([selected]) { background-color: color-mix(in srgb, var(--ml-text) 5%, transparent) !important; }
+.tabbrowser-tab:is([selected], [visuallyselected], [multiselected]) .tab-background {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ml-accent) 18%, transparent), color-mix(in srgb, var(--ml-accent) 4%, transparent)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ml-accent) 22%, transparent) !important; border-radius: 12px !important;
+}
+.tabbrowser-tab:is([selected], [visuallyselected]) .tab-label { color: var(--ml-accent-text) !important; font-weight: 600 !important; }
+.tab-group-label, .zen-current-workspace-indicator-name, .zen-workspace-name { font-family: "Cormorant", "Cormorant Garamond", Georgia, serif !important; font-weight: 600 !important; font-size: 17px !important; color: var(--ml-text) !important; -webkit-text-fill-color: currentColor !important; }
+toolbarbutton .toolbarbutton-icon, toolbarbutton image { opacity: 1 !important; }
+
+/* ---- address bar ---- */
+#urlbar-background, #urlbar .urlbar-background { background-color: color-mix(in srgb, var(--ml-panel) 80%, transparent) !important; border: 1px solid var(--ml-line) !important; border-radius: 10px !important; box-shadow: none !important; }
+#urlbar:is([focused], [open]) > #urlbar-background, #urlbar:is([focused], [open]) .urlbar-background { background-color: var(--ml-panel) !important; border-color: var(--ml-accent) !important; }
+#urlbar-input, .urlbar-input { color: var(--ml-text) !important; }
+.urlbarView-row:is([selected], :hover) > .urlbarView-row-inner { background-color: color-mix(in srgb, var(--ml-accent) 13%, transparent) !important; color: var(--ml-accent-text) !important; }
+.urlbarView-url { color: var(--ml-muted) !important; }
+
+/* ---- menus, panels, dialogs: solid panels in front ---- */
+menupopup, panel { --panel-background: var(--ml-panel) !important; --panel-color: var(--ml-text) !important; --panel-border-color: var(--ml-line) !important; --panel-border-radius: 10px !important; }
+menupopup > :is(menuitem, menu), panel toolbarbutton { color: var(--ml-text) !important; }
+menupopup > :is(menuitem, menu):is(:hover, [_moz-menuactive]), panel .subviewbutton:hover { background-color: color-mix(in srgb, var(--ml-accent) 13%, transparent) !important; color: var(--ml-accent-text) !important; }
+#FindToolbar, findbar { background-color: var(--ml-panel) !important; color: var(--ml-text) !important; border-top: 1px solid var(--ml-edge) !important; }
+.bookmark-item, .bookmark-item > .toolbarbutton-text, treechildren::-moz-tree-cell-text { color: var(--ml-text) !important; fill: var(--ml-text) !important; }

@@ -1,0 +1,33 @@
+/* Moonlit for Zen Browser: the browser's own pages (settings, add-ons, new tab). Websites are not touched. */
+@-moz-document url-prefix("about:") {
+  *, :root { color-scheme: dark !important; }
+  :root {
+    scrollbar-color: rgba(169,166,255,.3) transparent !important;
+    --in-content-page-background: #0B0E20 !important;
+    --in-content-box-background: #171B38 !important;
+    --in-content-box-background-odd: #11152C !important;
+    --in-content-box-border-color: rgba(169,166,255,.14) !important;
+    --in-content-border-color: rgba(169,166,255,.14) !important;
+    --in-content-text-color: #F1EADB !important;
+    --in-content-page-color: #F1EADB !important;
+    --in-content-deemphasized-text: #A5A9C6 !important;
+    --in-content-link-color: #F4DBA6 !important;
+    --in-content-link-color-hover: #E3B866 !important;
+    --in-content-primary-button-background: #E3B866 !important;
+    --in-content-primary-button-background-hover: #EBC57C !important;
+    --in-content-primary-button-text-color: #1A1530 !important;
+    --in-content-focus-outline-color: rgba(227,184,102,.7) !important;
+    --in-content-item-selected: rgba(227,184,102,.18) !important;
+    --in-content-item-hover: rgba(241,234,219,.05) !important;
+    --in-content-button-background: rgba(255,255,255,.035) !important;
+    --in-content-button-background-hover: rgba(227,184,102,.14) !important;
+    --in-content-button-text-color: #F1EADB !important;
+    --in-content-table-background: #171B38 !important;
+    --color-accent-primary: #E3B866 !important;
+    --newtab-background-color: #0B0E20 !important;
+    --newtab-background-color-secondary: #171B38 !important;
+    --newtab-text-primary-color: #F1EADB !important;
+    --newtab-primary-action-background: #E3B866 !important;
+    font-family: "Manrope", "DM Sans", system-ui, sans-serif !important;
+  }
+}
