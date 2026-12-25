@@ -5,12 +5,12 @@
   --ml-bg: var(--selene-void, #0B0E20);
   --ml-panel: var(--selene-indigo, #171B38);
   --ml-text: var(--selene-moonstone, #F1EADB);
-  --ml-muted: var(--selene-starlight, #A5A9C6);
+  --ml-muted: var(--selene-muted, #A5A9C6);
   --ml-label: #8E93B5;
   --ml-accent: var(--selene-accent, #E3B866);
   --ml-accent-text: color-mix(in srgb, var(--ml-accent) 55%, var(--ml-text));
   --ml-on-accent: var(--selene-void, #1A1530);
-  --ml-lav: var(--selene-crystal, #A9A6FF);
+  --ml-lav: var(--selene-lavender, #A9A6FF);
   --ml-rose: var(--selene-rose, #E59AAE);
   --ml-card: color-mix(in srgb, var(--ml-panel) 66%, transparent);
   --ml-edge: color-mix(in srgb, var(--ml-lav) 10%, transparent);
