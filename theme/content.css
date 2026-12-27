@@ -4,6 +4,8 @@
   :root {
     scrollbar-color: rgba(169,166,255,.3) transparent !important;
     --in-content-page-background: #0B0E20 !important;
+    --background-color-canvas: #0B0E20 !important;
+    --background-color-box: #171B38 !important;
     --in-content-box-background: #171B38 !important;
     --in-content-box-background-odd: #11152C !important;
     --in-content-box-border-color: rgba(169,166,255,.14) !important;
@@ -29,5 +31,74 @@
     --newtab-text-primary-color: #F1EADB !important;
     --newtab-primary-action-background: #E3B866 !important;
     font-family: "Manrope", "DM Sans", system-ui, sans-serif !important;
+  }
+}
+
+/* ---- the new tab page: the whole side view of the painted night ---- */
+/* The lake from the shore: moon and blossom upper right, far hills, water lilies in the lower corners,
+   calm sky where the search field stands. One layer for each thing, so that each keeps its corner.
+   Every picture is read through a variable (--night-...), so that another night.css can bring the same
+   pictures in other colours. */
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  :root {
+    --u: min(100vh, 62.5vw); --hz: 67.2vh; --ml-night: var(--selene-night-top, #05071c);
+    --ml-veil: color-mix(in srgb, var(--ml-night) 24%, transparent);
+    background: var(--night-moon, url("night/moon.webp")) right calc(var(--u) * -.108) top calc(var(--u) * -.135) / calc(var(--u) * .68) calc(var(--u) * .68) no-repeat fixed,
+      var(--night-sky, url("night/sky.webp")) 50% 0 / max(100vw, 240vh) 100vh no-repeat fixed,
+      var(--ml-night) !important;
+  }
+  @media (orientation: portrait) { :root { --u: 90vw; } }
+  body { background: none !important; }
+  html::before, html::after, body::before, body::after, #root::before, #root::after, .outer-wrapper::before, main::before {
+    content: ""; position: fixed; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%;
+  }
+  /* northern light: two drawn states that fade into each other (all slow things step on the same beat) */
+  html::before, #root::before { z-index: -9; left: 0; right: 0; top: 0; height: 66vh; animation: ml-aur 90s steps(90, end) infinite, ml-drift 47s steps(188, end) infinite alternate; }
+  html::before { background-image: var(--night-aurora-1, url("night/aurora-1.webp")); }
+  #root::before { background-image: var(--night-aurora-2, url("night/aurora-2.webp")); animation-delay: -45s, -13s; }
+  @keyframes ml-aur { 0%, 25% { opacity: .9; } 50%, 75% { opacity: 0; } 100% { opacity: .9; } }
+  @keyframes ml-drift { from { transform: translate3d(-2.5%, 0, 0) scale(1.06, 1); } to { transform: translate3d(2.5%, 1.5%, 0) scale(1.06, 1.08); } }
+  /* clouds over the far shore */
+  #root::after { z-index: -8; left: 0; right: 0; top: calc(var(--hz) - var(--u) * .312); height: calc(var(--u) * .24);
+    /* still on this page: a layer this wide costs a fifth of a processor core to move */
+    background-image: var(--night-clouds-high, url("night/clouds-high.webp")); background-repeat: repeat-x; background-size: calc(var(--u) * 4.6) 100%; }
+  /* a light veil over sky and hills, and the far hills with their reflection */
+  html::after { z-index: -7; inset: 0;
+    background-image: linear-gradient(var(--ml-veil), var(--ml-veil)), var(--night-shore-left, url("night/shore-left.webp")), var(--night-shore-right, url("night/shore-right.webp"));
+    background-size: 100% 100%, calc(var(--u) * 1.15) calc(var(--u) * .38), calc(var(--u) * .92) calc(var(--u) * .33);
+    background-position: 0 0, left calc(var(--u) * -.10) top calc(var(--hz) - var(--u) * .192), right calc(var(--u) * -.16) top calc(var(--hz) - var(--u) * .142); }
+  /* the moon's light on the water */
+  .outer-wrapper::before { z-index: -6; right: calc(var(--u) * -.188); width: calc(var(--u) * .84); top: var(--hz); bottom: 0;
+    background-image: var(--night-path-2, url("night/path-2.webp")); animation: ml-path 6s steps(12, end) infinite; }
+  @keyframes ml-path { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  /* a bank of water lilies in each lower corner */
+  /* (marked important: Firefox's private page has a decoration of its own in this place) */
+  body::before { position: fixed !important; z-index: -5 !important; inset: auto 0 0 0 !important; width: auto !important; height: calc(var(--u) * .3167) !important;
+    background-image: var(--night-lilies-left, url("night/lilies-left.webp")), var(--night-lilies-right, url("night/lilies-right.webp")) !important;
+    background-size: calc(var(--u) * .76) 100% !important; background-position: left bottom, right bottom !important; background-repeat: no-repeat !important; opacity: 1 !important; mask: none !important; transform-origin: 50% 50% !important;
+    animation: ml-swell 11s steps(44, end) infinite alternate; }
+  @keyframes ml-swell { from { transform: translate3d(0, -1px, 0); } to { transform: translate3d(1px, 1.5px, 0); } }
+  /* the blossom branch */
+  body::after { z-index: -4; right: 0; top: 0; width: calc(var(--u) * .75); height: calc(var(--u) * .55); opacity: .92;
+    background-image: var(--night-branch, url("night/branch.webp")); transform-origin: 100% 4%; animation: ml-sway 13s steps(52, end) infinite alternate; }
+  @keyframes ml-sway { from { transform: rotate(-.30deg); } to { transform: rotate(.35deg); } }
+  /* one petal comes loose now and then */
+  main::before { z-index: -3; left: 0; top: 0; width: calc(var(--u) * .017); height: calc(var(--u) * .017); opacity: 0;
+    background-image: var(--night-petal-1, url("night/petal-1.webp")); animation: ml-fall 46s steps(36, end) infinite; }
+  @keyframes ml-fall {
+    0% { opacity: 0; transform: translate3d(calc(100vw - var(--u) * .42), calc(var(--u) * .33), 0) rotate(0deg); }
+    2% { opacity: .95; }
+    8% { transform: translate3d(calc(100vw - var(--u) * .54), calc(var(--u) * .43), 0) rotate(70deg) scaleY(.6); }
+    14% { transform: translate3d(calc(100vw - var(--u) * .60), calc(var(--u) * .52), 0) rotate(40deg); }
+    21% { transform: translate3d(calc(100vw - var(--u) * .74), calc(var(--u) * .62), 0) rotate(130deg) scaleY(.5); }
+    26% { opacity: .9; transform: translate3d(calc(100vw - var(--u) * .80), calc(var(--u) * .735), 0) rotate(110deg) scaleY(.35); }
+    32%, 100% { opacity: 0; transform: translate3d(calc(100vw - var(--u) * .815), calc(var(--u) * .737), 0) rotate(110deg) scaleY(.35); }
+  }
+  :root:-moz-window-inactive :is(html, body, #root, .outer-wrapper, main)::before,
+  :root:-moz-window-inactive :is(html, body, #root)::after { animation-play-state: paused; }
+  :root:-moz-window-inactive::before, :root:-moz-window-inactive::after { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    html::before, html::after, body::before, body::after, #root::before, #root::after, .outer-wrapper::before, main::before { animation: none !important; }
+    #root::before { opacity: 0; }
   }
 }

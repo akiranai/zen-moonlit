@@ -51,19 +51,23 @@
 *, :root { color-scheme: dark !important; }
 :root, #navigator-toolbox, menupopup, panel { font-family: "Manrope", "DM Sans", system-ui, sans-serif !important; }
 
-/* ---- the sky ---- */
-/* 2nd solid layer + the still sky: night, the glow, the haze, the far stars and the crescent. */
+/* ---- the painted night: a lake seen from the shore ---- */
+/* The window is one scene: sky, water, far hills, water lilies. The tab strip is where it shows, so the
+   moon and the blossom branch stand there. Every picture is read through a variable (--night-...), so that
+   another program's night.css can bring the same pictures in other colours. */
+:root { --u: min(100vh, 62.5vw); --hz: 67.2vh; --ml-night: var(--selene-night-top, #05071c); }
+@media (orientation: portrait) { :root { --u: 90vw; } }
+
+/* 2nd solid layer + the still sky and water, a light veil over them, and the crescent */
 #zen-main-app-wrapper, #zen-main-app-wrapper:-moz-window-inactive {
-  background-color: var(--ml-bg) !important;
+  background-color: var(--ml-night) !important;
   background-image:
-    url("sky/moon.webp"),
-    url("sky/stars-far.svg"),
-    radial-gradient(circle at 130px calc(100% - 170px), rgba(132,118,230,.22), rgba(132,118,230,.085) 22%, rgba(132,118,230,.025) 46%, transparent 70%),
-    radial-gradient(circle at 8% 108%, rgba(229,154,174,.07), transparent 50%),
-    linear-gradient(to bottom, transparent 62%, rgba(185,138,199,.035) 83%, rgba(185,138,199,.08) 94%, rgba(185,138,199,.12)) !important;
-  background-repeat: no-repeat, repeat-x, no-repeat, no-repeat, no-repeat !important;
-  background-size: 304px 304px, 1100px 100%, auto, auto, auto !important;
-  background-position: -22px calc(100% - 18px), 0 0, 0 0, 0 0, 0 0 !important;
+    var(--night-moon, url("night/moon.webp")),
+    linear-gradient(color-mix(in srgb, var(--ml-night) 22%, transparent), color-mix(in srgb, var(--ml-night) 22%, transparent)),
+    var(--night-sky, url("night/sky.webp")) !important;
+  background-repeat: no-repeat !important;
+  background-size: 270px 270px, auto, max(100vw, 240vh) 100% !important;
+  background-position: left -36px top -28px, 0 0, 50% 0 !important;
   position: relative;
 }
 #browser { background: transparent !important; position: relative; }
@@ -72,38 +76,68 @@
 
 #zen-main-app-wrapper::before, #zen-main-app-wrapper::after, #browser::before, #browser::after,
 #zen-browser-background::before, #zen-browser-background::after,
-#zen-browser-background > .zen-browser-grain, #zen-browser-background > .zen-browser-grain::before, #zen-browser-background > .zen-browser-grain::after {
-  content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; pointer-events: none !important;
-  background-color: transparent !important; background-repeat: repeat-x !important; background-size: 1100px 100% !important;
+#zen-browser-background > .zen-browser-grain, #zen-browser-background > .zen-browser-grain::before, #zen-browser-background > .zen-browser-grain::after,
+#navigator-toolbox::before, #navigator-toolbox::after {
+  content: "" !important; display: block !important; position: absolute !important; inset: 0; pointer-events: none !important;
+  background-color: transparent !important; background-repeat: no-repeat; background-size: 100% 100%;
   mix-blend-mode: normal !important; transition: none !important;
 }
 #zen-main-app-wrapper::before, #zen-main-app-wrapper::after { z-index: 0 !important; }
-#browser::before, #browser::after { z-index: -1 !important; }
-/* aurora: three drawn frames that fade into each other and drift, in small steps (4 a second) */
-#zen-browser-background::before, #zen-browser-background::after, #browser::before {
-  bottom: auto !important; height: 52% !important; background-repeat: no-repeat !important; background-size: 100% 100% !important;
-  animation: ml-aur 90s steps(360, end) infinite, ml-drift 47s steps(188, end) infinite alternate;
-}
-#zen-browser-background::before { background-image: url("sky/aurora-1.webp") !important; }
-#zen-browser-background::after { background-image: url("sky/aurora-2.webp") !important; animation-delay: -60s, -13s; }
-#browser::before { background-image: url("sky/aurora-4.webp") !important; animation-delay: -30s, -29s; }
-@keyframes ml-aur { 0%, 20% { opacity: 1; } 33.3%, 86.7% { opacity: 0; } 100% { opacity: 1; } }
+#browser::before, #browser::after, #navigator-toolbox::before, #navigator-toolbox::after { z-index: -1 !important; }
+
+/* stars: a still field that eases toward the pointer's side, and a few that twinkle */
+#zen-main-app-wrapper::before { bottom: 38%; background: url("sky/stars-near.svg") 0 0 / 1100px 100vh repeat-x, url("sky/stars-mid.svg") 0 0 / 1100px 100vh repeat-x !important;
+  translate: calc(var(--ml-px) * 12px) calc(var(--ml-py) * 8px); transition: translate 1.4s var(--ml-ease) !important; }
+#zen-main-app-wrapper::after { bottom: 38%; background: url("sky/twinkle-1.svg") 0 0 / 1100px 100vh repeat-x, url("sky/twinkle-3.svg") 0 0 / 1100px 100vh repeat-x !important;
+  animation: ml-tw 8s steps(8, end) infinite; }
+@keyframes ml-tw { 0%, 100% { opacity: 1; } 25% { opacity: .5; } 50% { opacity: .9; } 75% { opacity: .4; } }
+/* northern light, very quiet behind the tabs: two drawn states that fade into each other and drift.
+   All slow things move 4 times a second, on the same beat, so the window is drawn no more often than that. */
+#browser::before, #browser::after { bottom: 34%; animation: ml-aur 90s steps(90, end) infinite, ml-drift 47s steps(188, end) infinite alternate; }
+#browser::before { background-image: var(--night-aurora-1, url("night/aurora-1.webp")) !important; }
+#browser::after { background-image: var(--night-aurora-2, url("night/aurora-2.webp")) !important; animation-delay: -45s, -13s; }
+@keyframes ml-aur { 0%, 25% { opacity: .5; } 50%, 75% { opacity: 0; } 100% { opacity: .5; } }
 @keyframes ml-drift { from { transform: translate3d(-2.5%, 0, 0) scale(1.06, 1); } to { transform: translate3d(2.5%, 1.5%, 0) scale(1.06, 1.08); } }
-/* stars: middle and near ones on one layer that eases toward the pointer's side of the window */
-#zen-browser-background > .zen-browser-grain {
-  background-image: url("sky/stars-near.svg"), url("sky/stars-mid.svg") !important;
-  translate: calc(var(--ml-px) * 12px) calc(var(--ml-py) * 8px); transition: translate 1.4s var(--ml-ease) !important;
+/* clouds over the far shore */
+#zen-browser-background::before { opacity: 1 !important; inset: auto !important; left: 0 !important; top: calc(var(--hz) - var(--u) * .312) !important; width: calc(100vw + var(--u) * 4.6); height: calc(var(--u) * .24);
+  background-image: var(--night-clouds-high, url("night/clouds-high.webp")) !important; background-repeat: repeat-x !important; background-size: calc(var(--u) * 4.6) 100% !important;
+  animation: ml-cloud 1500s steps(6000, end) infinite; }
+@keyframes ml-cloud { to { transform: translate3d(calc(var(--u) * -4.6), 0, 0); } }
+/* the far hills and their reflection; the water line lies on the horizon */
+#zen-browser-background::after { opacity: 1 !important; inset: auto 0 !important; top: calc(var(--hz) - var(--u) * .192) !important; height: calc(var(--u) * .38);
+  background-image: var(--night-shore-left, url("night/shore-left.webp")), var(--night-shore-right, url("night/shore-right.webp")) !important;
+  background-size: calc(var(--u) * 1.15) calc(var(--u) * .38), calc(var(--u) * .92) calc(var(--u) * .33) !important;
+  background-position: left calc(var(--u) * -.10) top 0, right calc(var(--u) * -.16) top calc(var(--u) * .05) !important; }
+/* the moon's light on the water (Zen gives this element its own opacity: forced back) */
+#zen-browser-background > .zen-browser-grain { opacity: 1 !important;
+  background-image: var(--night-path-2, url("night/path-2.webp")) !important; background-size: 260px calc(100vh - var(--hz)) !important;
+  background-position: left -5px bottom 0 !important; }
+/* the blossom branch, grown in from the upper corner at the tab strip's side. Held back a little: words lie on it. */
+#zen-browser-background > .zen-browser-grain::before { inset: 0 auto auto 0 !important; width: calc(var(--u) * .34); height: calc(var(--u) * .25); top: calc(var(--u) * -.15) !important; left: calc(var(--u) * .045) !important; opacity: .5 !important;
+  background-image: var(--night-branch, url("night/branch.webp")) !important; background-size: 100% 100% !important; transform-origin: 50% 4%; transform: scaleX(-1);
+  animation: ml-sway 13s steps(52, end) infinite alternate; }
+@keyframes ml-sway { from { transform: scaleX(-1) rotate(-.30deg); } to { transform: scaleX(-1) rotate(.35deg); } }
+/* one bank of water lilies at the foot (its partner lies behind the page, and shows when the tabs are on the right) */
+#zen-browser-background > .zen-browser-grain::after { inset: auto 0 0 0 !important; height: calc(var(--u) * .3167); opacity: .72 !important;
+  background-image: var(--night-lilies-left, url("night/lilies-left.webp")), var(--night-lilies-right, url("night/lilies-right.webp")) !important;
+  background-size: calc(var(--u) * .76) 100% !important; background-position: left bottom, right bottom !important;
+  animation: ml-swell 11s steps(44, end) infinite alternate; }
+@keyframes ml-swell { from { transform: translate3d(0, -1px, 0); } to { transform: translate3d(1px, 1.5px, 0); } }
+/* a petal comes loose now and then and falls to the water beside the tabs */
+#navigator-toolbox::before { inset: 0 auto auto 0 !important; width: 15px; height: 15px; opacity: 0;
+  background-image: var(--night-petal-1, url("night/petal-1.webp")) !important; animation: ml-fall 46s linear -30s infinite; }
+@keyframes ml-fall {
+  0% { opacity: 0; transform: translate3d(120px, 8vh, 0) rotate(0deg); }
+  2% { opacity: .4; }
+  8% { transform: translate3d(84px, 31vh, 0) rotate(70deg) scaleY(.6); }
+  14% { transform: translate3d(102px, 42vh, 0) rotate(40deg); }
+  21% { transform: translate3d(58px, 55vh, 0) rotate(130deg) scaleY(.5); }
+  26% { opacity: .35; transform: translate3d(48px, calc(var(--hz) + 3vh), 0) rotate(110deg) scaleY(.35); }
+  32%, 100% { opacity: 0; transform: translate3d(44px, calc(var(--hz) + 3vh), 0) rotate(110deg) scaleY(.35); }
 }
-#zen-browser-background > .zen-browser-grain::before, #zen-browser-background > .zen-browser-grain::after,
-#zen-main-app-wrapper::before, #zen-main-app-wrapper::after { animation: ml-tw 5.3s steps(4, end) infinite; }
-#zen-browser-background > .zen-browser-grain::before { background-image: url("sky/twinkle-1.svg") !important; }
-#zen-browser-background > .zen-browser-grain::after { background-image: url("sky/twinkle-2.svg") !important; animation-duration: 7.1s; animation-delay: -2s; }
-#zen-main-app-wrapper::before { background-image: url("sky/twinkle-3.svg") !important; animation-duration: 8.9s; animation-delay: -5s; }
-#zen-main-app-wrapper::after { background-image: url("sky/twinkle-4.svg") !important; animation-duration: 11.3s; animation-delay: -3s; }
-@keyframes ml-tw { 0%, 100% { opacity: 1; } 18% { opacity: .55; } 31% { opacity: .95; } 52% { opacity: .35; } 70% { opacity: .9; } 84% { opacity: .6; } }
 /* a shooting star over the tab strip: three paths in a 190 s round (gaps of 62, 69 and 59 s) */
-#browser::after { inset: 0 auto auto 0 !important; width: 120px !important; height: 2px !important; border-radius: 2px; transform-origin: 100% 50%;
-  background-image: linear-gradient(90deg, transparent, rgba(207,205,238,.35) 70%, rgba(241,234,219,.95)) !important; background-size: 100% 100% !important;
+#navigator-toolbox::after { inset: 0 auto auto 0 !important; width: 120px; height: 2px; border-radius: 2px; transform-origin: 100% 50%; opacity: 0;
+  background-image: linear-gradient(90deg, transparent, rgba(207,205,238,.35) 70%, rgba(241,234,219,.95)) !important;
   animation: ml-shoot 190s linear -182s infinite; }
 @keyframes ml-shoot {
   0% { opacity: 0; transform: translate(-40px, 9vh) rotate(22deg); } .08%, .3% { opacity: 1; }
@@ -113,26 +147,68 @@
   68.9% { opacity: 0; transform: translate(-60px, 58vh) rotate(16deg); } 68.98%, 69.2% { opacity: 1; }
   69.5%, 100% { opacity: 0; transform: translate(150px, 65vh) rotate(16deg); }
 }
-/* Zen sets its own opacity on these layers; a running animation wins over it, and the still star layer is forced. */
-#zen-browser-background > .zen-browser-grain { opacity: 1 !important; }
+
+/* tabs on the right side: the same strip, mirrored */
+:root[zen-right-side="true"] #zen-main-app-wrapper { background-position: right -36px top -28px, 0 0, 50% 0 !important; }
+:root[zen-right-side="true"] #zen-browser-background > .zen-browser-grain { background-position: right -5px bottom 0 !important; }
+:root[zen-right-side="true"] #zen-browser-background > .zen-browser-grain::before { inset: 0 0 auto auto !important; top: calc(var(--u) * -.15) !important; right: calc(var(--u) * .03) !important; transform: none; animation-name: ml-sway-r; transform-origin: 100% 4%; }
+@keyframes ml-sway-r { from { transform: rotate(-.30deg); } to { transform: rotate(.35deg); } }
+:root[zen-right-side="true"] #navigator-toolbox::before { inset: 0 0 auto auto !important; animation-name: ml-fall-r; }
+@keyframes ml-fall-r {
+  0% { opacity: 0; transform: translate3d(-120px, 8vh, 0) rotate(0deg); }
+  2% { opacity: .4; }
+  8% { transform: translate3d(-84px, 31vh, 0) rotate(-70deg) scaleY(.6); }
+  14% { transform: translate3d(-102px, 42vh, 0) rotate(-40deg); }
+  21% { transform: translate3d(-58px, 55vh, 0) rotate(-130deg) scaleY(.5); }
+  26% { opacity: .35; transform: translate3d(-48px, calc(var(--hz) + 3vh), 0) rotate(-110deg) scaleY(.35); }
+  32%, 100% { opacity: 0; transform: translate3d(-44px, calc(var(--hz) + 3vh), 0) rotate(-110deg) scaleY(.35); }
+}
+/* narrow tab strip (icons only): a small moon and a short branch, so that both still fit */
+:root:not([zen-sidebar-expanded="true"]) #zen-main-app-wrapper { background-size: 170px 170px, auto, max(100vw, 240vh) 100% !important; background-position: left -60px top -16px, 0 0, 50% 0 !important; }
+:root[zen-right-side="true"]:not([zen-sidebar-expanded="true"]) #zen-main-app-wrapper { background-position: right -60px top -16px, 0 0, 50% 0 !important; }
+:root:not([zen-sidebar-expanded="true"]) #zen-browser-background > .zen-browser-grain::before { width: calc(var(--u) * .2); height: calc(var(--u) * .147); }
+:root:not([zen-sidebar-expanded="true"]) #navigator-toolbox::before { display: none !important; }
+
+/* While the new tab page is in front it shows the whole view, with its own moon, branch, hills and lilies.
+   The frame keeps only sky and water then, so that nothing stands twice side by side. */
+:root:has(.tabbrowser-tab[selected]:is([image="chrome://branding/content/icon32.png"], [image^="chrome://browser/skin/privatebrowsing"])) {
+  & #zen-main-app-wrapper { background-image: linear-gradient(transparent, transparent), linear-gradient(color-mix(in srgb, var(--ml-night) 22%, transparent), color-mix(in srgb, var(--ml-night) 22%, transparent)), var(--night-sky, url("night/sky.webp")) !important; }
+  & #zen-browser-background::after, & #zen-browser-background > .zen-browser-grain::before, & #zen-browser-background > .zen-browser-grain::after, & #navigator-toolbox::before { visibility: hidden !important; }
+  & #zen-browser-background > .zen-browser-grain { background-image: none !important; }
+}
+
+/* compact mode: the tab strip floats over the page. It carries a still cut of the same scene, solid. */
+#navigator-toolbox .zen-toolbar-background {
+  background:
+    linear-gradient(color-mix(in srgb, var(--ml-night) 62%, transparent) 0 40%, color-mix(in srgb, var(--ml-night) 25%, transparent) 75%),
+    var(--night-branch, url("night/branch.webp")) right -50px top -70px / 260px 191px no-repeat,
+    var(--night-moon, url("night/moon.webp")) right -40px top -10px / 230px 230px no-repeat,
+    var(--night-lilies-left, url("night/lilies-left.webp")) left bottom / 480px 200px no-repeat,
+    var(--night-shore-left, url("night/shore-left.webp")) left -60px top calc(67.2vh - 82px) / 460px 152px no-repeat,
+    var(--night-sky, url("night/sky.webp")) center / auto 100% no-repeat,
+    var(--ml-night) !important;
+  backdrop-filter: none !important;
+}
+#zen-appcontent-navbar-wrapper .zen-toolbar-background { background: var(--ml-bg) !important; backdrop-filter: none !important; }
+
 /* pointer zones: tab strip (left), page (right), the top edge */
 :root:has(#navigator-toolbox:hover) { --ml-px: -1; --ml-py: .2; }
 :root:has(#tabbrowser-tabpanels:hover) { --ml-px: 1; --ml-py: .3; }
 :root:has(#zen-appcontent-navbar-wrapper:hover, #nav-bar:hover) { --ml-px: .2; --ml-py: -1; }
-/* The sky moves only while this Zen window is the one in front; never with reduced motion. */
-:root:-moz-window-inactive :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain)::before,
-:root:-moz-window-inactive :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain)::after { animation-play-state: paused !important; }
+/* The scene moves only while this Zen window is the one in front; never with reduced motion. */
+:root:-moz-window-inactive :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain, #navigator-toolbox)::before,
+:root:-moz-window-inactive :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain, #navigator-toolbox)::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
-  :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain)::before,
-  :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain)::after { animation: none !important; }
-  #zen-browser-background > .zen-browser-grain { translate: none !important; transition: none !important; }
-  #zen-browser-background::before, .zen-browser-grain::before, .zen-browser-grain::after, #zen-main-app-wrapper::before, #zen-main-app-wrapper::after { opacity: 1 !important; }
-  #zen-browser-background::after, #browser::before, #browser::after { opacity: 0 !important; }
+  :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain, #navigator-toolbox)::before,
+  :is(#zen-main-app-wrapper, #browser, #zen-browser-background, .zen-browser-grain, #navigator-toolbox)::after { animation: none !important; }
+  #zen-main-app-wrapper::before { translate: none !important; transition: none !important; }
+  #browser::before { opacity: .5; }
+  #browser::after { opacity: 0; }
 }
 
 /* ---- the page: a floating card. 3rd solid layer sits behind every page. ---- */
 #tabbrowser-tabpanels .browserSidebarContainer {
-  background-color: color-mix(in srgb, var(--ml-bg) 78%, transparent) !important;
+  background-color: color-mix(in srgb, var(--ml-bg) 84%, transparent) !important;
   border: 1px solid var(--ml-edge) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
 }
@@ -142,6 +218,8 @@
 
 /* ---- tab strip ---- */
 #navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar, #titlebar, #sidebar-box, #sidebar-header { background-color: transparent !important; border-color: var(--ml-edge) !important; color: var(--ml-text) !important; }
+/* a soft dark edge round the words, for the places where a blossom or a lily lies behind them */
+.tab-label, .tab-group-label, #tabs-newtab-button .toolbarbutton-text, .zen-current-workspace-indicator-name { text-shadow: 0 0 3px var(--ml-night), 0 0 8px var(--ml-night); }
 .tab-label, .tab-group-label, #vertical-tabs-newtab-button .toolbarbutton-text, #tabs-newtab-button .toolbarbutton-text { color: #B9BCD6 !important; -webkit-text-fill-color: currentColor !important; }
 .tabbrowser-tab:hover .tab-background:not([selected]) { background-color: color-mix(in srgb, var(--ml-text) 5%, transparent) !important; }
 .tabbrowser-tab:is([selected], [visuallyselected], [multiselected]) .tab-background {
@@ -151,6 +229,12 @@
 .tabbrowser-tab:is([selected], [visuallyselected]) .tab-label { color: var(--ml-accent-text) !important; font-weight: 600 !important; }
 .tab-group-label, .zen-current-workspace-indicator-name, .zen-workspace-name { font-family: "Cormorant", "Cormorant Garamond", Georgia, serif !important; font-weight: 600 !important; font-size: 17px !important; color: var(--ml-text) !important; -webkit-text-fill-color: currentColor !important; }
 toolbarbutton .toolbarbutton-icon, toolbarbutton image { opacity: 1 !important; }
+#navigator-toolbox { --toolbarbutton-icon-fill: var(--ml-muted) !important; }
+#navigator-toolbox :is(.tab-icon-image, .toolbarbutton-icon, .tab-close-button) { fill: var(--ml-muted) !important; color: var(--ml-muted) !important; }
+
+/* the buttons at the top and the foot stand on a quiet dark plate, over blossoms and lilies */
+#navigator-toolbox :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) { background-color: color-mix(in srgb, var(--ml-night) 74%, transparent) !important; border-radius: 12px !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ml-night) 74%, transparent); }
+:root:not([zen-single-toolbar="true"]) #zen-appcontent-navbar-wrapper { background-color: color-mix(in srgb, var(--ml-night) 62%, transparent) !important; }
 
 /* ---- address bar ---- */
 #urlbar-background, #urlbar .urlbar-background { background-color: color-mix(in srgb, var(--ml-panel) 80%, transparent) !important; border: 1px solid var(--ml-line) !important; border-radius: 10px !important; box-shadow: none !important; }

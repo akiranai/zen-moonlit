@@ -8,7 +8,7 @@ for chrome in "$zen"/*/chrome; do
   bak="$chrome/.moonlit-backup"; prof="$(dirname "$chrome")"
   [ -d "$bak" ] || continue
   found=yes
-  command rm -f "$chrome/moonlit" "$chrome/moonlit-selene-palette.css" "$chrome/userChrome.css" "$chrome/userContent.css"
+  command rm -f "$chrome/moonlit" "$chrome/moonlit-selene-palette.css" "$chrome/moonlit-selene-night.css" "$chrome/userChrome.css" "$chrome/userContent.css"
   for f in userChrome.css userContent.css zen-themes.css utils; do [ -e "$bak/$f" ] && command cp -a "$bak/$f" "$chrome/"; done
   [ -f "$bak/zen-themes.json" ] && command cp -a "$bak/zen-themes.json" "$prof/zen-themes.json"
   if [ -f "$bak/user.js" ]; then command cp -a "$bak/user.js" "$prof/user.js"; else command rm -f "$prof/user.js"; fi

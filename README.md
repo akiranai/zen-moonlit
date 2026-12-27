@@ -1,10 +1,10 @@
 # Moonlit for Zen Browser
 
-A skin for Zen Browser's own frame (tab strip, address bar, menus, settings pages) in night blue, gold and ivory, with a moonlit sky behind it: a crescent moon, drifting aurora, twinkling stars and an occasional shooting star. Websites themselves are not restyled.
+A skin for Zen Browser's own frame (tab strip, address bar, menus, settings pages) in night blue, gold and ivory, with a painted night behind it: a still lake with a crescent moon, a blossom branch, far hills, water lilies, northern light, stars and an occasional shooting star. The new tab page shows the whole view. Websites themselves are not restyled.
 
-![An empty Zen window with the Moonlit skin: sidebar with aurora and moon](docs/screenshot.png)
+![Zen's new tab page with the Moonlit skin: a lake at night with moon, blossom and water lilies](docs/screenshot.png)
 
-An empty Zen window with the skin on.
+The new tab page with the skin on.
 
 ## What you need
 
@@ -39,15 +39,16 @@ Close Zen, then run `./uninstall.sh`. It removes the skin and puts back the file
 
 ## Known limits
 
-- The sky moves only while the Zen window is in front, and not at all with the system's reduced-motion setting. It costs a few percent of one processor core while moving.
+- The scene moves only while the Zen window is in front, and not at all with the system's reduced-motion setting. It costs a few percent of one processor core while moving.
 - A Zen update can rename parts of the browser frame. Then some area may show Zen's plain grey or text may be hard to read. The window stays solid and the browser keeps working. Run `git pull`, restart, or run `./uninstall.sh`.
-- The sky is drawn once into pictures and animated with plain CSS, because skins cannot run scripts reliably.
-- Optional: if you use the Selene desktop shell (https://github.com/akiranai/Selene), `--follow-selene` makes the colours follow its palette file `~/.config/selene/palette.css`.
+- The scene is drawn into pictures and animated with plain CSS, because skins cannot run scripts reliably.
+- Optional: if you use the Selene desktop shell (https://github.com/akiranai/Selene), `--follow-selene` makes the colours follow its palette file `~/.config/selene/palette.css`, and the pictures too if `~/.config/selene/night/night.css` exists (run the install again after Selene has made it).
 
 ## What is in here
 
 - `theme/chrome.css`: the browser frame. `theme/content.css`: Zen's own pages.
-- `theme/sky/`: the drawn sky pictures. Made by `node tools/bake-sky.mjs theme/sky` (needs `chromium`).
+- `theme/night/`: the painted pictures, one for each thing in the scene. Another `night.css` that sets the same `--night-...` variables replaces them.
+- `theme/sky/`: the stars. Made by `node tools/bake-sky.mjs theme/sky` (needs `chromium`).
 - `tools/`: the sky drawing script and helper scripts for checking a running browser.
 
 ## Licence

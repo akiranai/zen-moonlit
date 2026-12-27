@@ -2,7 +2,8 @@
 # Installs the Moonlit skin into Zen Browser. Close Zen first. Run again after `git pull` (only
 # needed if this script changed; the style files are linked, so a restart of Zen is enough).
 #   ./install.sh                  fixed Lunaris colours, pages may be see-through onto the sky
-#   ./install.sh --follow-selene  colours follow Selene's palette (~/.config/selene/palette.css)
+#   ./install.sh --follow-selene  colours follow Selene's palette (~/.config/selene/palette.css), and the pictures
+#                                 too if Selene has made them (~/.config/selene/night/night.css)
 #   ./install.sh --solid-pages    web pages are never see-through (the Transparent Zen extension then shows grey)
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -70,8 +71,16 @@ else
   command rm -f "$chrome/moonlit-selene-palette.css"
   : > "$chrome/moonlit-selene-palette.css"
 fi
-printf '/* Moonlit for Zen. Written by install.sh; the skin itself is in moonlit/ (a link). */\n@import url("moonlit-selene-palette.css");\n@import url("moonlit/chrome.css");\n' > "$chrome/userChrome.css"
-printf '/* Moonlit for Zen. Written by install.sh. */\n@import url("moonlit/content.css");\n' > "$chrome/userContent.css"
+# Selene's own painted night in the palette in use, if it has made one: the same pictures, recoloured.
+night="${XDG_CONFIG_HOME:-$HOME/.config}/selene/night/night.css"
+nightline=""
+command rm -f "$chrome/moonlit-selene-night.css"
+if [ "$follow" = yes ] && [ -f "$night" ]; then
+  ln -s "$night" "$chrome/moonlit-selene-night.css"
+  nightline='@import url("moonlit-selene-night.css");\n'
+fi
+printf '/* Moonlit for Zen. Written by install.sh; the skin itself is in moonlit/ (a link). */\n@import url("moonlit-selene-palette.css");\n%b@import url("moonlit/chrome.css");\n' "$nightline" > "$chrome/userChrome.css"
+printf '/* Moonlit for Zen. Written by install.sh. */\n%b@import url("moonlit/content.css");\n' "$nightline" > "$chrome/userContent.css"
 
 # 5. Four settings, set at every start from user.js (lines from an earlier skin for the same settings are dropped).
 tmp="$prof/user.js.moonlit-tmp"
