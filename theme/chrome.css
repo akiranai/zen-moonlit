@@ -169,11 +169,11 @@
 :root:not([zen-sidebar-expanded="true"]) #zen-browser-background > .zen-browser-grain::before { width: calc(var(--u) * .2); height: calc(var(--u) * .147); }
 :root:not([zen-sidebar-expanded="true"]) #navigator-toolbox::before { display: none !important; }
 
-/* While the new tab page is in front it shows the whole view, with its own moon, branch, hills and lilies.
+/* While the new tab page is in front it shows the whole view, with its own moon, branch, clouds, hills and lilies.
    The frame keeps only sky and water then, so that nothing stands twice side by side. */
 :root:has(.tabbrowser-tab[selected]:is([image="chrome://branding/content/icon32.png"], [image^="chrome://browser/skin/privatebrowsing"])) {
   & #zen-main-app-wrapper { background-image: linear-gradient(transparent, transparent), linear-gradient(color-mix(in srgb, var(--ml-night) 22%, transparent), color-mix(in srgb, var(--ml-night) 22%, transparent)), var(--night-sky, url("night/sky.webp")) !important; }
-  & #zen-browser-background::after, & #zen-browser-background > .zen-browser-grain::before, & #zen-browser-background > .zen-browser-grain::after, & #navigator-toolbox::before { visibility: hidden !important; }
+  & #zen-browser-background::before, & #zen-browser-background::after, & #zen-browser-background > .zen-browser-grain::before, & #zen-browser-background > .zen-browser-grain::after, & #navigator-toolbox::before { visibility: hidden !important; }
   & #zen-browser-background > .zen-browser-grain { background-image: none !important; }
 }
 
