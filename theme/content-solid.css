@@ -1,0 +1,5 @@
+/* Moonlit for Zen Browser, only with ./install.sh --solid-pages: a page cannot be see-through then, so the new tab page
+   gets a solid piece of the same night. */
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  html:root { background: radial-gradient(90% 60% at 70% 0, rgb(58 85 184 / .20), transparent 70%), linear-gradient(180deg, #0a0d26, #070a20) !important; }
+}

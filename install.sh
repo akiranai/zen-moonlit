@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Installs the Moonlit skin into Zen Browser. Close Zen first. Run again after `git pull` (only
 # needed if this script changed; the style files are linked, so a restart of Zen is enough).
-#   ./install.sh                  fixed Lunaris colours, pages may be see-through onto the sky
-#   ./install.sh --follow-selene  colours follow Selene's palette (~/.config/selene/palette.css), and the pictures
-#                                 too if Selene has made them (~/.config/selene/night/night.css)
-#   ./install.sh --solid-pages    web pages are never see-through (the Transparent Zen extension then shows grey)
+#   ./install.sh                  the frame is dark glass with a northern light, in fixed colours
+#   ./install.sh --follow-selene  colours follow Selene's palette (~/.config/selene/palette.css), the light too
+#   ./install.sh --solid-pages    the new tab page is a solid picture of the night, not glass (and the Transparent Zen
+#                                 extension then shows grey)
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 follow=no; solid=no
@@ -71,26 +71,20 @@ else
   command rm -f "$chrome/moonlit-selene-palette.css"
   : > "$chrome/moonlit-selene-palette.css"
 fi
-# Selene's own painted night in the palette in use, if it has made one: the same pictures, recoloured.
-night="${XDG_CONFIG_HOME:-$HOME/.config}/selene/night/night.css"
-nightline=""
-command rm -f "$chrome/moonlit-selene-night.css"
-if [ "$follow" = yes ] && [ -f "$night" ]; then
-  ln -s "$night" "$chrome/moonlit-selene-night.css"
-  nightline='@import url("moonlit-selene-night.css");\n'
-fi
-printf '/* Moonlit for Zen. Written by install.sh; the skin itself is in moonlit/ (a link). */\n@import url("moonlit-selene-palette.css");\n%b@import url("moonlit/chrome.css");\n' "$nightline" > "$chrome/userChrome.css"
-printf '/* Moonlit for Zen. Written by install.sh. */\n%b@import url("moonlit/content.css");\n' "$nightline" > "$chrome/userContent.css"
+command rm -f "$chrome/moonlit-selene-night.css"      # a link that earlier versions made
+printf '/* Moonlit for Zen. Written by install.sh; the skin itself is in moonlit/ (a link). */\n@import url("moonlit-selene-palette.css");\n@import url("moonlit/chrome.css");\n' > "$chrome/userChrome.css"
+{ printf '/* Moonlit for Zen. Written by install.sh. */\n@import url("moonlit/content.css");\n'
+  if [ "$solid" = yes ]; then printf '@import url("moonlit/content-solid.css");\n'; fi; } > "$chrome/userContent.css"
 
 # 5. Four settings, set at every start from user.js (lines from an earlier skin for the same settings are dropped).
 tmp="$prof/user.js.moonlit-tmp"
-{ [ -f "$prof/user.js" ] && grep -v -E 'toolkit\.legacyUserProfileCustomizations\.stylesheets|zen\.widget\.linux\.transparency|browser\.tabs\.allow_transparent_browser|zen\.theme\.accent-color|mod\.sameerasw\.|^// (Transparent Zen|Suppress compact|Keep web pages|The mod sets|\(dark text over|Enable userChrome|Selene accent)|moonlit' "$prof/user.js" || true
+{ [ -f "$prof/user.js" ] && grep -v -E 'toolkit\.legacyUserProfileCustomizations\.stylesheets|zen\.widget\.linux\.transparency|browser\.tabs\.allow_transparent_browser|zen\.theme\.accent-color|mod\.sameerasw\.|^// (Transparent Zen|Suppress compact|Keep web pages|The mod sets|\(dark text over|Enable userChrome|Selene accent)|// (moonlit|--- Moonlit skin)' "$prof/user.js" || true
   echo '// --- Moonlit skin (zen-moonlit/install.sh) ---'
   echo 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);   // moonlit: load chrome/userChrome.css the normal way'
-  echo 'user_pref("zen.widget.linux.transparency", false);   // moonlit: the window itself is solid, it can never turn see-through'
+  echo 'user_pref("zen.widget.linux.transparency", true);   // moonlit: the frame is glass; pages, menus and panels stay solid'
   echo 'user_pref("zen.theme.accent-color", "#E3B866");   // moonlit: Lunaris gold'
-  if [ "$solid" = yes ]; then echo 'user_pref("browser.tabs.allow_transparent_browser", false);   // moonlit: pages always solid'
-  else echo 'user_pref("browser.tabs.allow_transparent_browser", true);   // moonlit: pages the Transparent Zen extension restyles show the sky through'; fi
+  if [ "$solid" = yes ]; then echo 'user_pref("browser.tabs.allow_transparent_browser", false);   // moonlit: the new tab page is solid too'
+  else echo 'user_pref("browser.tabs.allow_transparent_browser", true);   // moonlit: the new tab page is glass; web pages lie on a solid night-blue card'; fi
 } > "$tmp"
 mv -f "$tmp" "$prof/user.js"
 echo "Moonlit is installed. Start Zen Browser."
