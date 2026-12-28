@@ -141,6 +141,9 @@ menupopup, panel { --panel-background: var(--ml-panel) !important; --panel-color
 menupopup > :is(menuitem, menu), panel toolbarbutton { color: var(--ml-text) !important; }
 menupopup > :is(menuitem, menu):is(:hover, [_moz-menuactive]), panel .subviewbutton:hover { background-color: color-mix(in srgb, var(--ml-accent) 13%, transparent) !important; color: var(--ml-accent-text) !important; }
 #FindToolbar, findbar { background-color: var(--ml-panel) !important; color: var(--ml-text) !important; border-top: 1px solid var(--ml-edge) !important; }
+findbar .findbar-textbox { appearance: none !important; background-color: color-mix(in srgb, var(--ml-lav) 10%, var(--ml-bg)) !important; color: var(--ml-text) !important; border: 1px solid var(--ml-edge) !important; border-radius: 8px !important; padding-inline: 8px !important; }
+findbar .findbar-textbox:focus { border-color: var(--ml-accent) !important; outline: none !important; }
+findbar .findbar-textbox[status="notfound"] { background-color: color-mix(in srgb, #c23a5e 36%, var(--ml-bg)) !important; }
 .bookmark-item, .bookmark-item > .toolbarbutton-text, treechildren::-moz-tree-cell-text { color: var(--ml-text) !important; fill: var(--ml-text) !important; }
 
 /* the library that slides in from the side */
